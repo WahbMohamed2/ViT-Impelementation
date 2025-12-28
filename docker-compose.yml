@@ -1,0 +1,20 @@
+services:
+  vit-app:
+    build: .
+    container_name: vit-cifar10-app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount model directory to allow model updates without rebuilding
+      - ./src:/app/src
+      # Optional: mount for development (hot reload)
+      # - ./vit_demo_app.py:/app/vit_demo_app.py
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
